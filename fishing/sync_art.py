@@ -70,8 +70,6 @@ CRATE_TIERS = ["wooden", "iron", "gold", "relic"]
 # server/fishing-catalogue/tide/textures/ (Tide repo path src/main/resources/assets/tide/textures/item/<name>.png).
 TIDE_GEAR = sorted({f"{t}_fishing_rod" for t in RODS.values()} | {f"{t}_fishing_rod_cast" for t in RODS.values()}
                    | {b for b, _ in BAITS.values() if b})
-# Sea fish of the Celestial set: in the catalogue, not yet in fish-ids.tsv (no model number). Models are ready.
-CELESTIAL = ["sun_emblem", "marstilus", "uranias_pisces", "pluto_snail", "neptune_koi", "saturn_cuttlefish"]
 
 
 def load_build():
@@ -163,10 +161,6 @@ def main():
         p = ART / "ac" / f"sweetish_fish_{colour}.png"
         if png_ok(p):
             simple_item(f"fish/sweetish_fish_{colour}", add_texture(p, f"fish/sweetish_fish_{colour}", used, "ac"))
-    for fid in CELESTIAL:
-        s = sprite(fid)
-        if s:
-            simple_item(f"fish/{fid}", add_texture(s[0], f"fish/{fid}", used, "tide"))
 
     # Rods: the cast state swaps the model, as vanilla's fishing rod does.
     rod_items = {f"rod/{k}": t for k, t in RODS.items()}
