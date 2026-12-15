@@ -1,0 +1,228 @@
+"""Writes the fishing overhaul's assets into assets/atdisc/ (item model definitions, models, textures) and CREDITS-FISHING.md.
+
+    python -I fishing/sync_art.py [path to the ATDisc workspace's server/ folder]
+
+Sources, all local (nothing is downloaded):
+- server/fishing-build/fish-ids.tsv: every catalogue fish and its item model (atdisc:fish/<id>);
+- server/fishing-catalogue.md and its build.py: which sprite each fish uses (Tide 2 by default, or the "Art" column);
+- server/fishing-catalogue/tide/textures and art/<source>/: the sprites, as build.py cached them.
+
+A rod, bait or crate whose sprite isn't in the cache gets a placeholder that points at a vanilla model, so the item still
+shows something sensible. Fetch the Tide sprite into the cache (see TIDE_GEAR) and rerun to replace it. No art is made here.
+"""
+import csv
+import importlib.util
+import json
+import shutil
+import struct
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+SERVER = Path(sys.argv[1]) if len(sys.argv) > 1 else REPO.parent.parent / "server"
+CAT = SERVER / "fishing-catalogue"
+TIDE_TEX = CAT / "tide" / "textures"
+ART = CAT / "art"
+NS = REPO / "assets" / "atdisc"
+
+SOURCES = {  # key -> (name, author, licence, link)
+    "tide": ("Tide 2", "Lightning64", "used with the author's permission (granted to ATDisc, 2026)",
+             "https://github.com/Lightning-64/Tide-2"),
+    "lf": ("Lava Fishing", "TeamSunset", "AGPL-3.0", "https://github.com/teamsunset/LavaFishing"),
+    "ndu": ("Nether Depths Upgrade", "Scouter456 (textures by Crydigo)", "MIT",
+            "https://github.com/Scouter456/Nether_Depths_Upgrade"),
+    "am": ("Alex's Mobs", "AlexModGuy", "GPL-3.0 / LGPL-3.0", "https://github.com/AlexModGuy/AlexsMobs"),
+    "ac": ("Alex's Caves", "AlexModGuy and Noonyeyz", "GPL-3.0 / LGPL-3.0", "https://github.com/AlexModGuy/AlexsCaves"),
+    "xf": ("x_farming", "SaKeL", "CC-BY-SA-4.0", "https://bitbucket.org/minetest_gamers/x_farming"),
+    "af": ("Advanced Fishing", "NightKosh", "LGPL-3.0", "https://github.com/NightKosh/Advanced-Fishing"),
+}
+
+# Gear: item model id (under atdisc:) -> (Tide sprite name or None, vanilla placeholder model, cast placeholder for rods)
+RODS = {"crystal": "crystal", "prismarine": "prismarine", "suncatcher": "sunflower", "breeze": "breeze",
+        "blazing": "blazing", "echo": "echo", "midas": "midas"}
+BAITS = {  # bait id -> (Tide sprite, vanilla placeholder)
+    "worms": ("bait", "minecraft:item/string"),
+    "live_bait": (None, "minecraft:item/tropical_fish"),
+    "bottom_bait": (None, "minecraft:item/slime_ball"),
+    "fish_sauce": (None, "minecraft:item/honey_bottle"),
+    "glow_bait": (None, "minecraft:item/glow_berries"),
+    "ember_bait": (None, "minecraft:item/blaze_powder"),
+    "sky_bait": (None, "minecraft:item/feather"),
+    "abyss_bait": ("abyss_bait", "minecraft:item/ink_sac"),
+    "end_bait": (None, "minecraft:item/chorus_fruit"),
+    "pearl_lure": (None, "minecraft:item/heart_of_the_sea"),
+    "incandescent_bait": ("incandescent_bait", "minecraft:item/glowstone_dust"),
+}
+DROPS = {  # sea-creature drops (fishing-overhaul.md 1d); no sprites exist yet
+    "tangled_line": "minecraft:item/string",
+    "bog_resin": "minecraft:item/resin_clump",
+    "brine_pearl": "minecraft:item/ender_pearl",
+    "barnacle_plate": "minecraft:item/turtle_scute",
+    "rime_scale": "minecraft:item/armadillo_scute",
+    "lure_bulb": "minecraft:item/glow_berries",
+    "void_thread": "minecraft:item/string",
+    "captains_compass": "minecraft:item/nautilus_shell",
+    "matriarchs_crown": "minecraft:item/golden_helmet",
+}
+CRATE_THEMES = ["lava", "fire_kingdom", "abyss", "end", "sky"]
+CRATE_TIERS = ["wooden", "iron", "gold", "relic"]
+# Tide sprites the catalogue cache doesn't have yet. With the author's permission they can be fetched into
+# server/fishing-catalogue/tide/textures/ (Tide repo path src/main/resources/assets/tide/textures/item/<name>.png).
+TIDE_GEAR = sorted({f"{t}_fishing_rod" for t in RODS.values()} | {f"{t}_fishing_rod_cast" for t in RODS.values()}
+                   | {b for b, _ in BAITS.values() if b})
+# Sea fish of the Celestial set: in the catalogue, not yet in fish-ids.tsv (no model number). Models are ready.
+CELESTIAL = ["sun_emblem", "marstilus", "uranias_pisces", "pluto_snail", "neptune_koi", "saturn_cuttlefish"]
+
+
+def load_build():
+    spec = importlib.util.spec_from_file_location("catalogue_build", CAT / "build.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def png_ok(p):
+    return p.exists() and p.stat().st_size > 0
+
+
+def png_size(p):
+    return struct.unpack(">II", p.read_bytes()[16:24])
+
+
+def write_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf8")
+
+
+def model_ref(model):
+    return {"type": "minecraft:model", "model": model}
+
+
+def add_texture(src_png, rel, used, source):
+    """Copy a sprite (and its animation .mcmeta) to textures/item/<rel>.png; returns the texture id."""
+    dest = NS / "textures" / "item" / f"{rel}.png"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(src_png, dest)
+    meta = src_png.with_name(src_png.name + ".mcmeta")
+    if png_ok(meta):
+        shutil.copyfile(meta, dest.with_name(dest.name + ".mcmeta"))
+    else:
+        w, h = png_size(src_png)
+        if w != h:
+            print(f"  note: {rel} is {w}x{h} with no animation file")
+    used.append((rel, source, src_png.name))
+    return f"atdisc:item/{rel}"
+
+
+def simple_item(rel, texture, parent="minecraft:item/generated"):
+    write_json(NS / "models" / "item" / f"{rel}.json", {"parent": parent, "textures": {"layer0": texture}})
+    write_json(NS / "items" / f"{rel}.json", {"model": model_ref(f"atdisc:item/{rel}")})
+
+
+def main():
+    build = load_build()
+    if NS.exists():
+        shutil.rmtree(NS)
+    rows = list(csv.DictReader((SERVER / "fishing-build" / "fish-ids.tsv").open(encoding="utf8"), delimiter="\t"))
+    # catalogue art per fish id: (source, texture name) list, as build.py maps it
+    art = {}
+    for zone in build.parse():
+        for f in zone["fish"]:
+            fid = build.fish_id(f.get("Fish", ""))
+            if fid:
+                art[fid] = [tuple(a.split(":", 1)) for a in build.arts(f)]
+    used, missing, placeholders = [], [], []
+
+    def sprite(fid, suffix=""):
+        """(png path, source) for a fish sprite, or None."""
+        if art.get(fid):
+            src, tex = art[fid][0]
+            p = ART / src / f"{tex}{suffix}.png"
+            return (p, src) if png_ok(p) else None
+        tid = build.IDS.get(fid.replace("_", " "), fid)
+        tid = {"angler_fish": "anglerfish", "flying_dutchmans_sock": "dutchman_sock"}.get(fid, tid)
+        p = TIDE_TEX / f"{tid}{suffix}.png"
+        return (p, "tide") if png_ok(p) else None
+
+    fish_count = 0
+    for r in rows:
+        if not r["item_model"]:
+            continue  # vanilla fish keep their own look
+        fid = r["item_model"].split("/", 1)[1]
+        s = sprite(fid)
+        if not s:
+            missing.append(fid)
+            continue
+        simple_item(f"fish/{fid}", add_texture(s[0], f"fish/{fid}", used, s[1]))
+        fish_count += 1
+        shiny = sprite(fid, "_shiny")
+        if shiny and not art.get(fid):
+            simple_item(f"fish/{fid}_shiny", add_texture(shiny[0], f"fish/{fid}_shiny", used, "tide"))
+    # Sweetish Fish comes in five colours: the main model is red, the others are ready for later.
+    for colour in ("yellow", "green", "blue", "pink"):
+        p = ART / "ac" / f"sweetish_fish_{colour}.png"
+        if png_ok(p):
+            simple_item(f"fish/sweetish_fish_{colour}", add_texture(p, f"fish/sweetish_fish_{colour}", used, "ac"))
+    for fid in CELESTIAL:
+        s = sprite(fid)
+        if s:
+            simple_item(f"fish/{fid}", add_texture(s[0], f"fish/{fid}", used, "tide"))
+
+    # Rods: the cast state swaps the model, as vanilla's fishing rod does.
+    rod_items = {f"rod/{k}": t for k, t in RODS.items()}
+    rod_items["echo_fishing_rod"] = "echo"  # the Echo Rod's id as the EvenMoreFish fork looks for it
+    for item_id, tide_name in rod_items.items():
+        idle, cast = TIDE_TEX / f"{tide_name}_fishing_rod.png", TIDE_TEX / f"{tide_name}_fishing_rod_cast.png"
+        if png_ok(idle) and png_ok(cast):
+            name = item_id.split("/")[-1]
+            for state, p in (("", idle), ("_cast", cast)):
+                tex = add_texture(p, f"rod/{name}{state}", used, "tide")
+                write_json(NS / "models" / "item" / "rod" / f"{name}{state}.json",
+                           {"parent": "minecraft:item/handheld_rod", "textures": {"layer0": tex}})
+            on_false, on_true = f"atdisc:item/rod/{name}", f"atdisc:item/rod/{name}_cast"
+        else:
+            on_false, on_true = "minecraft:item/fishing_rod", "minecraft:item/fishing_rod_cast"
+            placeholders.append(item_id)
+        write_json(NS / "items" / f"{item_id}.json", {"model": {
+            "type": "minecraft:condition", "property": "minecraft:fishing_rod/cast",
+            "on_false": model_ref(on_false), "on_true": model_ref(on_true)}})
+
+    for bid, (tide_name, fallback) in BAITS.items():
+        p = TIDE_TEX / f"{tide_name}.png" if tide_name else None
+        if p and png_ok(p):
+            simple_item(f"bait/{bid}", add_texture(p, f"bait/{bid}", used, "tide"))
+        else:
+            write_json(NS / "items" / "bait" / f"{bid}.json", {"model": model_ref(fallback)})
+            placeholders.append(f"bait/{bid}")
+
+    for theme in CRATE_THEMES:  # haunted crates look like a barrel (fishing-overhaul.md 1c)
+        for tier in CRATE_TIERS:
+            write_json(NS / "items" / "crate" / f"{theme}_{tier}.json", {"model": model_ref("minecraft:block/barrel")})
+    for did, fallback in DROPS.items():
+        write_json(NS / "items" / "drop" / f"{did}.json", {"model": model_ref(fallback)})
+        placeholders.append(f"drop/{did}")
+
+    write_credits(used)
+    print(f"{fish_count} fish models (+ {sum(1 for u in used if u[0].endswith('_shiny'))} shiny), "
+          f"{len(rod_items)} rods, {len(BAITS)} baits, {len(CRATE_THEMES) * len(CRATE_TIERS)} crates, {len(DROPS)} drops")
+    print("No sprite (no model written):", ", ".join(missing) or "none")
+    print("Placeholders (vanilla model):", ", ".join(placeholders) or "none")
+
+
+def write_credits(used):
+    by_src = {}
+    for rel, src, name in used:
+        by_src.setdefault(src, []).append((rel, name))
+    lines = ["# Fishing art credits", "",
+             "Generated by `fishing/sync_art.py`. The `atdisc` namespace's textures are hand-made pixel art by the authors below,",
+             "unchanged. ATDisc is a small, non-commercial private server. Each licence's full text belongs next to this file",
+             "before the pack is published.", ""]
+    for src, items in sorted(by_src.items(), key=lambda kv: list(SOURCES).index(kv[0])):
+        name, author, lic, link = SOURCES[src]
+        lines += [f"## {name}, by {author}", "", f"- Source: {link}", f"- Licence: {lic}",
+                  f"- Files ({len(items)}): " + ", ".join(f"`textures/item/{rel}.png`" for rel, _ in sorted(items)), ""]
+    (REPO / "CREDITS-FISHING.md").write_text("\n".join(lines), encoding="utf8")
+
+
+if __name__ == "__main__":
+    main()

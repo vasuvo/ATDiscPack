@@ -24,3 +24,22 @@ gh release create v<version> dist/* --repo vasuvo/ATDiscPack
 `build.py` downloads the upstream packs, checks them against pinned SHA-1s, and prints the merged pack's
 SHA-1 for vane's config. When vane updates its pack, bump the pinned URL/SHA-1, rebuild, release a new
 version, and update vane's config.
+
+## Own assets: the fishing overhaul (`atdisc` namespace)
+
+`assets/atdisc/` holds the fishing overhaul's items (ATDisc workspace: `server/fishing-overhaul.md`). It is written by
+`python -I fishing/sync_art.py`, which reads the catalogue's local sprite cache in the workspace (`server/fishing-catalogue/`)
+and `server/fishing-build/fish-ids.tsv`. Edit those and rerun; don't edit `assets/atdisc/` by hand.
+
+| Item model | What |
+| :--- | :--- |
+| `atdisc:fish/<id>` | Every catalogue fish (EvenMoreFish `item-model`), plus `<id>_shiny` for the 14 shinies |
+| `atdisc:rod/<name>`, `atdisc:echo_fishing_rod` | Themed rods (crystal, prismarine, suncatcher, breeze, blazing, echo, midas), with the cast state |
+| `atdisc:bait/<id>` | The 11 EvenMoreFish baits |
+| `atdisc:crate/<theme>_<tier>` | Haunted crates (barrel look) |
+| `atdisc:drop/<id>` | Sea-creature drops |
+
+Rods, baits and drops are **placeholders** pointing at vanilla models until their sprites are in the cache (the script
+lists them). No art is generated: the sprites are hand-made, by the authors in [CREDITS-FISHING.md](CREDITS-FISHING.md),
+which ships inside the pack. `python build.py --local` makes `dist/ATDiscPack-local.zip` with only these assets, for
+testing without downloading the upstream packs; a release build adds them to the merged pack.
