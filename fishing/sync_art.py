@@ -64,7 +64,7 @@ DROPS = {  # sea-creature drops (fishing-overhaul.md 1d); no sprites exist yet
     "captains_compass": "minecraft:item/nautilus_shell",
     "matriarchs_crown": "minecraft:item/golden_helmet",
 }
-CRATE_THEMES = ["lava", "fire_kingdom", "abyss", "end", "sky"]
+CRATE_THEMES = ["freshwater", "swamp", "sea", "frozen", "cave", "lava", "fire_kingdom", "abyss", "end", "sky"]  # all HauntedCrates themes
 CRATE_TIERS = ["wooden", "iron", "gold", "relic"]
 # Tide sprites the catalogue cache doesn't have yet. With the author's permission they can be fetched into
 # server/fishing-catalogue/tide/textures/ (Tide repo path src/main/resources/assets/tide/textures/item/<name>.png).
@@ -192,9 +192,9 @@ def main():
     for theme in CRATE_THEMES:  # haunted crates look like a barrel (fishing-overhaul.md 1c)
         for tier in CRATE_TIERS:
             write_json(NS / "items" / "crate" / f"{theme}_{tier}.json", {"model": model_ref("minecraft:block/barrel")})
-    for did, fallback in DROPS.items():
-        write_json(NS / "items" / "drop" / f"{did}.json", {"model": model_ref(fallback)})
-        placeholders.append(f"drop/{did}")
+    for did, fallback in DROPS.items():  # MythicMobs gives the drops the item model atdisc:material/<id>
+        write_json(NS / "items" / "material" / f"{did}.json", {"model": model_ref(fallback)})
+        placeholders.append(f"material/{did}")
 
     write_credits(used)
     print(f"{fish_count} fish models (+ {sum(1 for u in used if u[0].endswith('_shiny'))} shiny), "
