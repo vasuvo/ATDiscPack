@@ -45,8 +45,8 @@ BAITS = {  # bait id -> (Tide sprite, vanilla placeholder)
     "live_bait": (None, "minecraft:item/tropical_fish"),
     "bottom_bait": (None, "minecraft:item/slime_ball"),
     "fish_sauce": (None, "minecraft:item/honey_bottle"),
-    "glow_bait": (None, "minecraft:item/glow_berries"),
-    "ember_bait": (None, "minecraft:item/blaze_powder"),
+    "glow_bait": ("shiny_bait", "minecraft:item/glow_berries"),  # Tide's Shiny Bait: a bucket of glowing green
+    "ember_bait": ("lucky_bait", "minecraft:item/blaze_powder"),  # Tide's Lucky Bait: a bucket of embers
     "sky_bait": (None, "minecraft:item/feather"),
     "abyss_bait": ("abyss_bait", "minecraft:item/ink_sac"),
     "end_bait": (None, "minecraft:item/chorus_fruit"),
@@ -147,6 +147,10 @@ def main():
         if not r["item_model"]:
             continue  # vanilla fish keep their own look
         fid = r["item_model"].split("/", 1)[1]
+        # A renamed fish keeps its id (Phantaray is still endray): its art is under the catalogue's new name
+        by_name = build.fish_id(r["name"])
+        if not art.get(fid) and art.get(by_name):
+            art[fid] = art[by_name]
         s = sprite(fid)
         if not s:
             missing.append(fid)

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "minecraft:item/blaze_powder"
+    "model": "atdisc:item/bait/ember_bait"
   }
 }
