@@ -43,15 +43,18 @@ RODS = {"crystal": "crystal", "prismarine": "prismarine", "suncatcher": "sunflow
 BAITS = {  # bait id -> (Tide sprite, vanilla placeholder)
     "worms": ("bait", "minecraft:item/string"),
     "live_bait": (None, "minecraft:item/tropical_fish"),
-    "bottom_bait": (None, "minecraft:item/slime_ball"),
-    "fish_sauce": (None, "minecraft:item/honey_bottle"),
-    "glow_bait": ("shiny_bait", "minecraft:item/glow_berries"),  # Tide's Shiny Bait: a bucket of glowing green
-    "ember_bait": ("lucky_bait", "minecraft:item/blaze_powder"),  # Tide's Lucky Bait: a bucket of embers
-    "sky_bait": (None, "minecraft:item/feather"),
-    "abyss_bait": ("abyss_bait", "minecraft:item/ink_sac"),
-    "end_bait": (None, "minecraft:item/chorus_fruit"),
     "pearl_lure": (None, "minecraft:item/heart_of_the_sea"),
     "incandescent_bait": ("incandescent_bait", "minecraft:item/glowstone_dust"),
+    "bottom_bait": (None, "minecraft:item/slime_ball"),
+    "chum": (None, "minecraft:item/rotten_flesh"),
+    "spinner": (None, "minecraft:item/tripwire_hook"),
+    "krill": ("shiny_bait", "minecraft:item/glow_berries"),  # Tide's Shiny Bait: a bucket of glowing green
+    "glitter_lure": ("magnetic_bait", "minecraft:item/gold_nugget"),  # Tide's Magnetic Bait: a magnet
+    "soul_bait": ("abyss_bait", "minecraft:item/ink_sac"),  # Tide's Abyss Bait: a purple jar
+    "ember_bait": ("lucky_bait", "minecraft:item/blaze_powder"),  # Tide's Lucky Bait: a bucket of embers
+    "stardust": (None, "minecraft:item/glowstone_dust"),
+    "fly_lure": (None, "minecraft:item/feather"),
+    "dough_ball": (None, "minecraft:item/bread"),
 }
 DROPS = {  # sea-creature drops (fishing-overhaul.md 1d); no sprites exist yet
     "tangled_line": "minecraft:item/string",

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "atdisc:item/bait/abyss_bait"
+    "layer0": "atdisc:item/bait/glitter_lure"
   }
 }

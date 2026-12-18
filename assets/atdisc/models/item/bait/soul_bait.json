@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "atdisc:item/bait/glow_bait"
+    "layer0": "atdisc:item/bait/soul_bait"
   }
 }
