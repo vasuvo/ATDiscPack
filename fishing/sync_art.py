@@ -203,6 +203,13 @@ def main():
         write_json(NS / "items" / "material" / f"{did}.json", {"model": model_ref(fallback)})
         placeholders.append(f"material/{did}")
 
+    # The fish journal's font (EvenMoreFish fork, JournalStyle.FONT): hunger shanks for a dish's food and saturation, drawn
+    # with vanilla's own HUD sprites (no new art). U+E000 a full shank, U+E001 a half.
+    write_json(NS / "font" / "journal.json", {"providers": [
+        {"type": "bitmap", "file": "minecraft:gui/sprites/hud/food_full.png", "ascent": 7, "height": 9, "chars": ["\ue000"]},
+        {"type": "bitmap", "file": "minecraft:gui/sprites/hud/food_half.png", "ascent": 7, "height": 9, "chars": ["\ue001"]},
+    ]})
+
     write_credits(used)
     print(f"{fish_count} fish models (+ {sum(1 for u in used if u[0].endswith('_shiny'))} shiny), "
           f"{len(rod_items)} rods, {len(BAITS)} baits, {len(CRATE_THEMES) * len(CRATE_TIERS)} crates, {len(DROPS)} drops")
