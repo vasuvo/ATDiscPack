@@ -72,7 +72,6 @@ anvil_quality_flat	U+EE33	Anvil Skill
 vanilla_conduit_power	U+ED1D	Conduit Power
 darkness_immunity	U+ED10	Darkness Immunity
 vanilla_dolphins_grace	U+ED1E	Dolphin's Grace
-water_movement_efficiency		effect_name_water_movement_efficiency
 enchanting_quality	U+EE31	Enchanting Skill
 vanilla_exp_gain	U+EE45	Experience Orbs
 fishing_luck	U+EE43	Fishing Luck
@@ -91,6 +90,7 @@ skill_exp_gain	U+EE44	Skill EXP
 vanilla_slow_falling	U+ED1C	Slow Falling
 smithing_quality	U+EE39	Smithing Skill
 soft_landing	U+ED1C	Soft Landing
+water_movement_efficiency	U+EEA6	Swimming Speed
 upstream	U+E90B	Upstream
 vanilla_water_breathing	U+ED0C	Water Breathing
 damage_taken	U+EE46	Damage Taken
@@ -111,14 +111,14 @@ vanilla_wither	U+ED14	Wither
 instant_necrotic_damage	U+EE8A	Instant Necrotic Damage
 vanilla_blindness	U+ED0E	Blindness
 instant_lightning_damage	U+EE87	Instant Lightning Damage
-bleed	U+EE8B	Bleeding dmg
+bleed	U+EE8B	Bleeding
 stun	U+EE78	Stun
 undead_fire	U+EE7F	Sets undead alight
 instant_radiant_damage	U+EE89	Instant Radiant Damage
 instant_magic_damage	U+EE83	Instant Magic Damage
 constrict	U+E900	Constrict
 irradiate	U+E904	Irradiates
-sunder	U+E901	Armor -
+sunder	U+E901	Sunder
 scorch	U+E913	Scorch
 maul	U+E914	Maul
 skewer	U+E915	Skewer
