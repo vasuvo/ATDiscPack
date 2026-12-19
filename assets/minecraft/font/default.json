@@ -248,6 +248,155 @@
       "chars": [
         "\ue91a"
       ]
+    },
+    {
+      "type": "bitmap",
+      "file": "atdisc:item/fish/jewelback.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue91b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "atdisc:item/fish/the_old_mayor.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue91c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "atdisc:item/fish/thunderfin.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue91d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "atdisc:item/fish/radiant_guppy.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue91e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "atdisc:item/fish/charged_thunderfin.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue91f",
+        "\u0000",
+        "\u0000",
+        "\u0000",
+        "\u0000",
+        "\u0000",
+        "\u0000",
+        "\u0000",
+        "\u0000",
+        "\u0000",
+        "\u0000",
+        "\u0000",
+        "\u0000",
+        "\u0000",
+        "\u0000",
+        "\u0000",
+        "\u0000",
+        "\u0000",
+        "\u0000",
+        "\u0000",
+        "\u0000",
+        "\u0000",
+        "\u0000",
+        "\u0000"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "atdisc:item/fish/solarfish.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue920"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "atdisc:item/fish/pandafish.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue921"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "atdisc:item/fish/witchfish.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue922"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "atdisc:item/fish/ice_cod.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue923"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "atdisc:item/fish/sewer_catfish.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue924"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "atdisc:item/fish/flowerfish.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue925"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "atdisc:item/fish/deformed_carp.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue926"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "atdisc:item/fish/ratfish.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue927"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/fermented_spider_eye.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue928"
+      ]
     }
   ]
 }

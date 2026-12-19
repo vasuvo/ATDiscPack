@@ -45,6 +45,21 @@ TEXTURES = {
     "SNATCH": "minecraft:item/lead",
     "BULL_RUSH": "fish:bull_shark",
     "DRAGON_CLOUD": "minecraft:item/dragon_breath",
+    # the fish added on 2026-12-19 (ValhallaMMO C74)
+    "MAGPIE": "fish:jewelback",
+    "RALLY": "fish:the_old_mayor",
+    "STATIC": "fish:thunderfin",
+    "FALLOUT": "fish:radiant_guppy",
+    "STORM": "fish:charged_thunderfin",
+    "PHOTOSYNTHESIS": "fish:solarfish",
+    "LAZING": "fish:pandafish",
+    "WITCH": "fish:witchfish",
+    "FROST_WALKER": "fish:ice_cod",
+    "SEWER_GUT": "fish:sewer_catfish",
+    "PETAL_CLOUD": "fish:flowerfish",
+    "MUTATION": "fish:deformed_carp",
+    "PLAGUE": "fish:ratfish",
+    "HEX": "minecraft:item/fermented_spider_eye",
 }
 
 

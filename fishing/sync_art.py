@@ -35,6 +35,8 @@ SOURCES = {  # key -> (name, author, licence, link)
     "ac": ("Alex's Caves", "AlexModGuy and Noonyeyz", "GPL-3.0 / LGPL-3.0", "https://github.com/AlexModGuy/AlexsCaves"),
     "xf": ("x_farming", "SaKeL", "CC-BY-SA-4.0", "https://bitbucket.org/minetest_gamers/x_farming"),
     "af": ("Advanced Fishing", "NightKosh", "LGPL-3.0", "https://github.com/NightKosh/Advanced-Fishing"),
+    "f101": ("Fishing 101", "Macck209", "MIT", "https://github.com/Macck209/Fishing101"),
+    "rats": ("Rats", "AlexModGuy", "LGPL-3.0", "https://github.com/AlexModGuy/Rats"),
 }
 
 # Gear: item model id (under atdisc:) -> (Tide sprite name or None, vanilla placeholder model, cast placeholder for rods)

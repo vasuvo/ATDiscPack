@@ -18,11 +18,13 @@ dodge_chance	U+EE29	Dodge Chance
 damage_end	U+EEB4	End Damage
 generic_safe_fall_distance	U+EEA1	Fall Capacity
 fall_damage_resistance	U+EE21	Fall Damage Resistance
+fallout	U+E91E	Fallout
 vanilla_fire_resistance	U+ED0B	Fire Resistance
 flight_speed_bonus	U+EEA8	Flight Speed
 frenzy	U+E907	Frenzy
 front_protection	U+EEAB	Frontal Damage Reduction
 freezing_resistance	U+EE75	Frost Resistance
+frost_walker	U+E923	Frost Walker
 vanilla_glowing	U+ED18	Glowing
 generic_gravity	U+EEA0	Gravity
 grudge	U+E906	Grudge
@@ -38,36 +40,47 @@ vanilla_jump_boost	U+ED07	Jump Boost
 knockback	U+EE06	Knockback
 knockback_resistance	U+EE56	Knockback Resistance
 lava_dragon	U+E90C	Lava Dragon
+lazing	U+E921	Lazing
 life_steal	U+EE9F	Life Steal
 lightning_resistance	U+EE74	Lightning Resistance
+magic_resistance	U+EE23	Magic Resistance
+magpie	U+E91B	Magpie
 max_health_flat	U+EE57	Max Health
 milk	U+EE5B	Milk
 dig_speed	U+EE96	Mining Speed
 movement_speed	U+EE59	Movement Speed
 jumps	U+EE69	Multi-Jumps
+mutation	U+E926	Mutation
 necrotic_resistance	U+EE77	Necrotic Resistance
 neptunes_favour	U+E911	Neptune's Favour
 nettles	U+E908	Nettles
+petal_cloud	U+E925	Petal Cloud
+photosynthesis	U+E920	Photosynthesis
 plunge	U+E90D	Plunge
 poison_resistance	U+EE26	Poison Resistance
 pyre	U+EE7F	Pyre
 extra_radiant_damage	U+EE71	Radiant Damage
 rad_resistance	U+E903	Radiation Resistance
 rage	U+E905	Rage
+rally	U+E91C	Rally
 reflect_chance	U+EE47	Reflect Chance
 reflect_fraction	U+EE48	Reflect Damage
 vanilla_regeneration	U+ED09	Regeneration
 vanilla_resistance	U+ED0A	Resistance
+sewer_gut	U+E924	Sewer Gut
 shimmer	U+E90F	Shimmer
 sneak_movement_speed_bonus	U+EE5C	Sneaking Speed
 vanilla_speed	U+ED00	Speed Boost
 sprint_movement_speed_bonus	U+EE5D	Sprinting Speed
+static	U+E91D	Static
 generic_step_height	U+EE9C	Step Height
+storm	U+E91F	Storm
 vanilla_strength	U+ED04	Strength
 stun_resistance	U+EE25	Stun Resistance
 sugar_rush	U+E912	Sugar Rush
 armor_toughness_flat	U+EE52	Toughness
 damage_undead	U+EEB0	Undead Damage
+witch	U+E922	Witch's Brew
 anvil_quality_flat	U+EE33	Anvil Skill
 vanilla_conduit_power	U+ED1D	Conduit Power
 darkness_immunity	U+ED10	Darkness Immunity
@@ -127,3 +140,5 @@ siphon	U+E917	Siphon
 snatch	U+E918	Snatch
 bull_rush	U+E919	Bull Rush
 dragon_cloud	U+E91A	Dragon's Breath
+plague	U+E927	Plague
+hex	U+E928	Hex
