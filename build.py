@@ -95,6 +95,11 @@ def merge_font(upstream: bytes, ours: bytes, name: str) -> bytes:
 
 
 EFFECT_MODELS = REPO / "fishing" / "effect_models.tsv"
+# Journal items that aren't their font icon's picture: a vanilla model, tinted (a font picture can't be). ARGB like vanilla's.
+EFFECT_MODEL_OVERRIDES = {
+    "rad_resistance": {"type": "minecraft:model", "model": "minecraft:item/leather_chestplate",  # a yellow hazmat suit
+                       "tints": [{"type": "minecraft:constant", "value": -75715}]},  # 0xFFFED83D, yellow dye
+}
 DEFAULT_FONT = "assets/minecraft/font/default.json"
 
 
@@ -137,6 +142,9 @@ def effect_models(pack: dict[str, bytes]) -> dict[str, bytes]:
             {"parent": "minecraft:item/generated", "textures": {"layer0": texture}}, indent=2) + "\n").encode()
         out[f"assets/atdisc/items/effect/{model}.json"] = (json.dumps(
             {"model": {"type": "minecraft:model", "model": f"atdisc:item/effect/{model}"}}, indent=2) + "\n").encode()
+    for model, definition in EFFECT_MODEL_OVERRIDES.items():
+        out.pop(f"assets/atdisc/models/item/effect/{model}.json", None)
+        out[f"assets/atdisc/items/effect/{model}.json"] = (json.dumps({"model": definition}, indent=2) + "\n").encode()
     made = sum(1 for n in out if n.startswith("assets/atdisc/items/"))
     print(f"effect models: {made}" + (f", {len(skipped)} without a picture: {', '.join(skipped)}" if skipped else ""))
     return out

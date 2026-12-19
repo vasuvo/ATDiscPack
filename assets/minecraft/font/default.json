@@ -29,7 +29,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/iron_chestplate.png",
+      "file": "minecraft:item/golden_chestplate.png",
       "ascent": 8,
       "height": 8,
       "chars": [

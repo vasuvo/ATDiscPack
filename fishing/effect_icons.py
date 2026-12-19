@@ -21,7 +21,7 @@ TEXTURES = {
     "CONSTRICT": "fish:chasm_eel",
     "SUNDER": "fish:obsidian_sword_fish",
     "RAD_CURE": "minecraft:item/milk_bucket",
-    "RAD_RESISTANCE": "minecraft:item/iron_chestplate",
+    "RAD_RESISTANCE": "minecraft:item/golden_chestplate",  # the journal's item is yellow leather (build.py EFFECT_MODEL_OVERRIDES)
     "IRRADIATE": "fish:radgill",
     "RAGE": "fish:marstilus",
     "GRUDGE": "fish:vengeance",
