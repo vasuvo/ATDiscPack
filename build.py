@@ -16,6 +16,7 @@ Every download is checked against the SHA-1 pinned below; change both together w
 import hashlib
 import io
 import json
+import re
 import sys
 import urllib.request
 import zipfile
@@ -75,6 +76,21 @@ def own_files() -> dict[str, bytes]:
     return out
 
 
+FONT = re.compile(r"assets/[^/]+/font/[^/]+\.json")
+
+
+def merge_font(upstream: bytes, ours: bytes, name: str) -> bytes:
+    """Our providers added to an upstream font (the effect icons, fishing/effect_icons.py), never over one of its characters."""
+    base, extra = json.loads(upstream), json.loads(ours)
+    taken = {c for p in base["providers"] for row in p.get("chars", []) for c in row if c != "\u0000"}
+    for p in extra["providers"]:
+        clash = {c for row in p.get("chars", []) for c in row if c != "\u0000"} & taken
+        if clash:
+            sys.exit(f"conflict: {name}: upstream already uses {sorted(hex(ord(c)) for c in clash)}")
+    base["providers"] += extra["providers"]
+    return (json.dumps(base, indent=2) + "\n").encode()
+
+
 def write_zip(out: Path, files_: dict[str, bytes]) -> None:
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for name in sorted(files_):
@@ -114,6 +130,9 @@ def main() -> None:
                 sys.exit(f"conflict: {name} differs between packs ({source})")
             merged[name] = data
     for name, data in own_files().items():
+        if name in merged and FONT.match(name):
+            merged[name] = merge_font(merged[name], data, name)
+            continue
         if name in merged:
             sys.exit(f"conflict: our {name} would replace an upstream file")
         merged[name] = data

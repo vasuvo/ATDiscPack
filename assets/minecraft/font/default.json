@@ -1,0 +1,253 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "atdisc:item/fish/chasm_eel.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue900"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "atdisc:item/fish/obsidian_sword_fish.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue901"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/milk_bucket.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue902"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/iron_chestplate.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue903"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "atdisc:item/fish/radgill.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue904"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "atdisc:item/fish/marstilus.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue905"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "atdisc:item/fish/vengeance.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue906"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "atdisc:item/fish/shadow_shark.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue907"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "atdisc:item/fish/luminescent_jellyfish.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue908"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/redstone.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue909"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "atdisc:item/fish/arapaima.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue90a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/salmon.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue90b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/lava_bucket.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue90c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/pointed_dripstone.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue90d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/bone_meal.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue90e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "atdisc:item/fish/rainbow_jelly.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue90f",
+        "\u0000",
+        "\u0000",
+        "\u0000",
+        "\u0000",
+        "\u0000",
+        "\u0000"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:block/tube_coral.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue910"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/trident.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue911"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/sugar.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue912"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/fire_charge.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue913"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "atdisc:item/fish/great_white_shark.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue914"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "atdisc:item/fish/swordfish.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue915"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/bone.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue916"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "atdisc:item/fish/soulsucker.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue917"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/lead.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue918"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "atdisc:item/fish/bull_shark.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue919"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/dragon_breath.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue91a"
+      ]
+    }
+  ]
+}

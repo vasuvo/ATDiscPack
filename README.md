@@ -39,6 +39,11 @@ and `server/fishing-build/fish-ids.tsv`. Edit those and rerun; don't edit `asset
 | `atdisc:crate/<theme>_<tier>` | Haunted crates (barrel look) |
 | `atdisc:drop/<id>` | Sea-creature drops |
 
+**Effect icons:** `assets/minecraft/font/default.json` holds the icons of our own ValhallaMMO effects (characters from U+E900,
+listed in the fork's `FishEffectIcons.java`), each a vanilla texture or a fish's sprite. `python -I fishing/effect_icons.py`
+writes it; it stops if an effect has no picture. `build.py` adds these to the author's default font rather than replacing
+it, and stops if a character is already taken there.
+
 Rods, baits and drops are **placeholders** pointing at vanilla models until their sprites are in the cache (the script
 lists them). No art is generated: the sprites are hand-made, by the authors in [CREDITS-FISHING.md](CREDITS-FISHING.md),
 which ships inside the pack. `python build.py --local` makes `dist/ATDiscPack-local.zip` with only these assets, for
