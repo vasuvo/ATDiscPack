@@ -104,3 +104,26 @@ vanilla_slowness	U+ED01	Slowness
 vanilla_weakness	U+ED12	Weakness
 vanilla_weaving	U+ED23	Weaving
 vanilla_wind_charged	U+ED24	Wind Charged
+vanilla_hunger	U+ED11	Hunger
+instant_freezing_damage	U+EE88	Instant Freezing Damage
+fire	U+EE7F	Fire
+vanilla_wither	U+ED14	Wither
+instant_necrotic_damage	U+EE8A	Instant Necrotic Damage
+vanilla_blindness	U+ED0E	Blindness
+instant_lightning_damage	U+EE87	Instant Lightning Damage
+bleed	U+EE8B	Bleeding dmg
+stun	U+EE78	Stun
+undead_fire	U+EE7F	Sets undead alight
+instant_radiant_damage	U+EE89	Instant Radiant Damage
+instant_magic_damage	U+EE83	Instant Magic Damage
+constrict	U+E900	Constrict
+irradiate	U+E904	Irradiates
+sunder	U+E901	Armor -
+scorch	U+E913	Scorch
+maul	U+E914	Maul
+skewer	U+E915	Skewer
+devour	U+E916	Devour
+siphon	U+E917	Siphon
+snatch	U+E918	Snatch
+bull_rush	U+E919	Bull Rush
+dragon_cloud	U+E91A	Dragon's Breath
