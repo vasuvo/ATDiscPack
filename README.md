@@ -38,11 +38,19 @@ and `server/fishing-build/fish-ids.tsv`. Edit those and rerun; don't edit `asset
 | `atdisc:bait/<id>` | The 11 EvenMoreFish baits |
 | `atdisc:crate/<theme>_<tier>` | Haunted crates (barrel look) |
 | `atdisc:drop/<id>` | Sea-creature drops |
+| `atdisc:effect/<id>` | ValhallaMMO effects' icons, for the Alchemist's Journal (made by `build.py`, see below) |
 
 **Effect icons:** `assets/minecraft/font/default.json` holds the icons of our own ValhallaMMO effects (characters from U+E900,
 listed in the fork's `FishEffectIcons.java`), each a vanilla texture or a fish's sprite. `python -I fishing/effect_icons.py`
 writes it; it stops if an effect has no picture. `build.py` adds these to the author's default font rather than replacing
 it, and stops if a character is already taken there.
+
+**Effect item models** `atdisc:effect/<id>` (the Alchemist's Journal in our ValhallaMMO fork, C70, with
+`atdisc_journal_item_models: true`): `build.py` makes one per line of `fishing/effect_models.tsv` from the picture that
+effect's icon character has in the default font, the author's (`font/effect_icons`, copied to `atdisc:item/effect/` at
+build time, since item models only see the item and block atlases) or ours above. No picture is committed here. The TSV is a
+copy of the file `/valhalla journal icons` writes (`plugins/ValhallaMMO/atdisc_effect_icons.tsv`); run it again and copy it
+when effects are added. `--local` takes the author's pictures from the newest release build in `dist/`.
 
 Rods, baits and drops are **placeholders** pointing at vanilla models until their sprites are in the cache (the script
 lists them). No art is generated: the sprites are hand-made, by the authors in [CREDITS-FISHING.md](CREDITS-FISHING.md),

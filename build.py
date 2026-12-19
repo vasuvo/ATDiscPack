@@ -5,12 +5,15 @@ Java: vane's official pack + ValhallaMMO's default pack, merged into one zip tha
 Bedrock: ValhallaMMO's community Geyser pack (.mcpack) and its Geyser item mappings, copied out as-is.
 
 Our own assets (assets/, e.g. the fishing overhaul's atdisc namespace from fishing/sync_art.py) are added on top;
-they may not replace an upstream file.
+they may not replace an upstream file. Item models atdisc:effect/<id> for ValhallaMMO's effects are made at build time
+from the pictures of their font icons (fishing/effect_models.tsv, see effect_models()).
 
 Usage: python build.py <version>      -> dist/ATDiscPack-<version>.zip, dist/ValhallaMMObedrock.mcpack,
                                          dist/ValhallaMMOmappings.json, and prints the Java pack's SHA-1.
        python build.py --local        -> dist/ATDiscPack-local.zip: only our own assets, for a local test client.
-                                         Downloads nothing; load it on top of the server pack (or alone).
+                                         Downloads nothing; load it on top of the server pack (or alone). The
+                                         effect models take the author's icon pictures from the newest
+                                         dist/ATDiscPack-<version>.zip, if there is one.
 Every download is checked against the SHA-1 pinned below; change both together when upstream updates.
 """
 import hashlib
@@ -91,6 +94,61 @@ def merge_font(upstream: bytes, ours: bytes, name: str) -> bytes:
     return (json.dumps(base, indent=2) + "\n").encode()
 
 
+EFFECT_MODELS = REPO / "fishing" / "effect_models.tsv"
+DEFAULT_FONT = "assets/minecraft/font/default.json"
+
+
+def effect_models(pack: dict[str, bytes]) -> dict[str, bytes]:
+    """Item models atdisc:effect/<id> for the Alchemist's Journal (our ValhallaMMO fork, C70), one per line of
+    fishing/effect_models.tsv (written by `/valhalla journal icons`: model id, icon characters, name). Each shows the
+    picture its icon character has in the pack's default font: no new art. A picture in the item or block atlas
+    (vanilla textures, our fish sprites) is used where it is; one outside them (the author's font/effect_icons) is copied to
+    atdisc:item/effect/, since item models only see those atlases. `pack` holds the pack's files with the fonts merged."""
+    if not EFFECT_MODELS.exists():
+        return {}
+    glyphs: dict[str, str] = {}  # character -> picture file, for providers that draw a single glyph
+    for provider in json.loads(pack.get(DEFAULT_FONT, b'{"providers": []}'))["providers"]:
+        rows = provider.get("chars", [])
+        if provider.get("type") != "bitmap" or not rows or len(rows[0]) != 1:
+            continue
+        if all(row == "\u0000" for row in rows[1:]):  # one glyph, maybe the first frame of an animated strip
+            glyphs.setdefault(rows[0], provider["file"])
+    out: dict[str, bytes] = {}
+    skipped = []
+    for line in EFFECT_MODELS.read_text(encoding="utf8").splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        model, icon, *_ = (line.split("\t") + ["", ""])[:3]
+        chars = [chr(int(c[2:], 16)) for c in icon.split() if c.upper().startswith("U+")]
+        file = next((glyphs[c] for c in chars if c in glyphs), None)
+        if file is None:
+            skipped.append(model)
+            continue
+        namespace, path = file.removesuffix(".png").split(":", 1) if ":" in file else ("minecraft", file.removesuffix(".png"))
+        texture = f"{namespace}:{path}"
+        if not path.startswith(("item/", "block/")):
+            source = f"assets/{namespace}/textures/{path}.png"
+            if source not in pack:
+                skipped.append(model)
+                continue
+            texture = f"atdisc:item/effect/{path.rsplit('/', 1)[-1]}"
+            out[f"assets/atdisc/textures/{texture[7:]}.png"] = pack[source]
+        out[f"assets/atdisc/models/item/effect/{model}.json"] = (json.dumps(
+            {"parent": "minecraft:item/generated", "textures": {"layer0": texture}}, indent=2) + "\n").encode()
+        out[f"assets/atdisc/items/effect/{model}.json"] = (json.dumps(
+            {"model": {"type": "minecraft:model", "model": f"atdisc:item/effect/{model}"}}, indent=2) + "\n").encode()
+    made = sum(1 for n in out if n.startswith("assets/atdisc/items/"))
+    print(f"effect models: {made}" + (f", {len(skipped)} without a picture: {', '.join(skipped)}" if skipped else ""))
+    return out
+
+
+def add_effect_models(pack: dict[str, bytes], into: dict[str, bytes]) -> None:
+    for name, data in effect_models(pack).items():
+        if name in into and into[name] != data:
+            sys.exit(f"conflict: effect model file {name} already exists")
+        into[name] = data
+
+
 def write_zip(out: Path, files_: dict[str, bytes]) -> None:
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for name in sorted(files_):
@@ -101,6 +159,14 @@ def write_zip(out: Path, files_: dict[str, bytes]) -> None:
 
 def build_local(dist: Path) -> None:
     own = own_files()
+    # The author's icon pictures, for the effect models: from the newest release build here, if any
+    releases = sorted(dist.glob("ATDiscPack-*.zip"), key=lambda p: p.stat().st_mtime)
+    releases = [p for p in releases if p.name != "ATDiscPack-local.zip"]
+    upstream = files(releases[-1].read_bytes()) if releases else {}
+    view = dict(upstream)
+    for name, data in own.items():
+        view[name] = merge_font(view[name], data, name) if name in view and FONT.match(name) else data
+    add_effect_models(view, own)
     mcmeta = {"pack": dict(PACK_MCMETA["pack"], description="ATDisc: own assets (local test)")}
     own["pack.mcmeta"] = (json.dumps(mcmeta, indent=2) + "\n").encode()
     out = dist / "ATDiscPack-local.zip"
@@ -136,6 +202,7 @@ def main() -> None:
         if name in merged:
             sys.exit(f"conflict: our {name} would replace an upstream file")
         merged[name] = data
+    add_effect_models(merged, merged)
     merged["pack.mcmeta"] = (json.dumps(PACK_MCMETA, indent=2) + "\n").encode()
 
     out = dist / f"ATDiscPack-{version}.zip"
