@@ -397,6 +397,51 @@
       "chars": [
         "\ue928"
       ]
+    },
+    {
+      "type": "bitmap",
+      "file": "atdisc:item/fish/mirage_catfish.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue929"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/gold_nugget.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue92a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/amethyst_shard.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue92b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "atdisc:item/fish/cosmic_cod.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue92c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/pufferfish.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": [
+        "\ue92d"
+      ]
     }
   ]
 }

@@ -16,15 +16,17 @@ rad_cure	U+E902	Cures radiation
 damage_all	U+EE1B	Damage
 dodge_chance	U+EE29	Dodge Chance
 damage_end	U+EEB4	End Damage
+explosion_resistance	U+EE20	Explosion Resistance
 generic_safe_fall_distance	U+EEA1	Fall Capacity
 fall_damage_resistance	U+EE21	Fall Damage Resistance
 fallout	U+E91E	Fallout
+extra_fire_damage	U+EE6B	Fire Damage
+custom_fire_resistance	U+EE22	Fire Resistance
 vanilla_fire_resistance	U+ED0B	Fire Resistance
 flight_speed_bonus	U+EEA8	Flight Speed
 frenzy	U+E907	Frenzy
 front_protection	U+EEAB	Frontal Damage Reduction
 freezing_resistance	U+EE75	Frost Resistance
-frost_walker	U+E923	Frost Walker
 vanilla_glowing	U+ED18	Glowing
 generic_gravity	U+EEA0	Gravity
 grudge	U+E906	Grudge
@@ -44,18 +46,17 @@ lazing	U+E921	Lazing
 life_steal	U+EE9F	Life Steal
 lightning_resistance	U+EE74	Lightning Resistance
 magic_resistance	U+EE23	Magic Resistance
-magpie	U+E91B	Magpie
 max_health_flat	U+EE57	Max Health
 milk	U+EE5B	Milk
 dig_speed	U+EE96	Mining Speed
+mirage		Mirage
 movement_speed	U+EE59	Movement Speed
 jumps	U+EE69	Multi-Jumps
 mutation	U+E926	Mutation
 necrotic_resistance	U+EE77	Necrotic Resistance
-neptunes_favour	U+E911	Neptune's Favour
+neptunes_favour	U+E911	Neptune's Favor
 nettles	U+E908	Nettles
 petal_cloud	U+E925	Petal Cloud
-photosynthesis	U+E920	Photosynthesis
 plunge	U+E90D	Plunge
 poison_resistance	U+EE26	Poison Resistance
 pyre	U+EE7F	Pyre
@@ -67,7 +68,6 @@ reflect_chance	U+EE47	Reflect Chance
 reflect_fraction	U+EE48	Reflect Damage
 vanilla_regeneration	U+ED09	Regeneration
 vanilla_resistance	U+ED0A	Resistance
-sewer_gut	U+E924	Sewer Gut
 shimmer	U+E90F	Shimmer
 sneak_movement_speed_bonus	U+EE5C	Sneaking Speed
 vanilla_speed	U+ED00	Speed Boost
@@ -82,6 +82,7 @@ armor_toughness_flat	U+EE52	Toughness
 damage_undead	U+EEB0	Undead Damage
 witch	U+E922	Witch's Brew
 anvil_quality_flat	U+EE33	Anvil Skill
+burning_time	U+EE22	Burning Time
 vanilla_conduit_power	U+ED1D	Conduit Power
 darkness_immunity	U+ED10	Darkness Immunity
 vanilla_dolphins_grace	U+ED1E	Dolphin's Grace
@@ -89,40 +90,50 @@ enchanting_quality	U+EE31	Enchanting Skill
 vanilla_exp_gain	U+EE45	Experience Orbs
 fishing_luck	U+EE43	Fishing Luck
 fishing_speed	U+EE43	Fishing Speed
+frost_walker	U+E923	Frost Walker
+gilded_scales		Gilded Scales
 vanilla_hero_of_the_village	U+ED20	Hero of the Village
 vanilla_luck	U+ED1A	Luck
 oxygen_bonus	U+EEA9	Lung Capacity
 lure	U+ED1A	Luring
+magpie	U+E91B	Magpie
 mining_drops	U+EE3C	Mining Drops
 vanilla_night_vision	U+ED10	Night Vision
 overgrowth	U+E90E	Overgrowth
 pacification	U+ED1A	Pacifying
+photosynthesis	U+E920	Photosynthesis
 reef	U+E910	Reef
 vanilla_saturation	U+ED17	Saturation
+sewer_gut	U+E924	Sewer Gut
 skill_exp_gain	U+EE44	Skill EXP
 vanilla_slow_falling	U+ED1C	Slow Falling
 smithing_quality	U+EE39	Smithing Skill
 soft_landing	U+ED1C	Soft Landing
+movement_efficiency	U+EE59	Soul Stride
 water_movement_efficiency	U+EEA6	Swimming Speed
 upstream	U+E90B	Upstream
 vanilla_water_breathing	U+ED0C	Water Breathing
+vanilla_blindness	U+ED0E	Blindness
 damage_taken	U+EE46	Damage Taken
+vanilla_hunger	U+ED11	Hunger
 vanilla_infested	U+ED21	Infested
 vanilla_instant_damage	U+ED06	Instant Damage
 vanilla_levitation	U+ED19	Levitation
+vanilla_nausea	U+ED08	Nausea
 vanilla_oozing	U+ED22	Oozing
 vanilla_poison	U+ED13	Poison
+prism		Prism
+puffer_blast		Puffer Blast
 generic_scale	U+EE9A	Size
 vanilla_slowness	U+ED01	Slowness
+starfall		Starfall
 vanilla_weakness	U+ED12	Weakness
 vanilla_weaving	U+ED23	Weaving
 vanilla_wind_charged	U+ED24	Wind Charged
-vanilla_hunger	U+ED11	Hunger
 instant_freezing_damage	U+EE88	Instant Freezing Damage
 fire	U+EE7F	Fire
 vanilla_wither	U+ED14	Wither
 instant_necrotic_damage	U+EE8A	Instant Necrotic Damage
-vanilla_blindness	U+ED0E	Blindness
 instant_lightning_damage	U+EE87	Instant Lightning Damage
 bleed	U+EE8B	Bleeding
 stun	U+EE78	Stun

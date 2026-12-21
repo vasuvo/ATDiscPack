@@ -60,6 +60,11 @@ TEXTURES = {
     "MUTATION": "fish:deformed_carp",
     "PLAGUE": "fish:ratfish",
     "HEX": "minecraft:item/fermented_spider_eye",
+    "MIRAGE": "fish:mirage_catfish",
+    "GILDED_SCALES": "minecraft:item/gold_nugget",
+    "PRISM": "minecraft:item/amethyst_shard",
+    "STARFALL": "fish:cosmic_cod",
+    "PUFFER_BLAST": "minecraft:item/pufferfish",
 }
 
 
