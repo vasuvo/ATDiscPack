@@ -49,7 +49,7 @@ magic_resistance	U+EE23	Magic Resistance
 max_health_flat	U+EE57	Max Health
 milk	U+EE5B	Milk
 dig_speed	U+EE96	Mining Speed
-mirage		Mirage
+mirage	U+E929	Mirage
 movement_speed	U+EE59	Movement Speed
 jumps	U+EE69	Multi-Jumps
 mutation	U+E926	Mutation
@@ -91,7 +91,7 @@ vanilla_exp_gain	U+EE45	Experience Orbs
 fishing_luck	U+EE43	Fishing Luck
 fishing_speed	U+EE43	Fishing Speed
 frost_walker	U+E923	Frost Walker
-gilded_scales		Gilded Scales
+gilded_scales	U+E92A	Gilded Scales
 vanilla_hero_of_the_village	U+ED20	Hero of the Village
 vanilla_luck	U+ED1A	Luck
 oxygen_bonus	U+EEA9	Lung Capacity
@@ -122,11 +122,11 @@ vanilla_levitation	U+ED19	Levitation
 vanilla_nausea	U+ED08	Nausea
 vanilla_oozing	U+ED22	Oozing
 vanilla_poison	U+ED13	Poison
-prism		Prism
-puffer_blast		Puffer Blast
+prism	U+E92B	Prism
+puffer_blast	U+E92D	Puffer Blast
 generic_scale	U+EE9A	Size
 vanilla_slowness	U+ED01	Slowness
-starfall		Starfall
+starfall	U+E92C	Starfall
 vanilla_weakness	U+ED12	Weakness
 vanilla_weaving	U+ED23	Weaving
 vanilla_wind_charged	U+ED24	Wind Charged
