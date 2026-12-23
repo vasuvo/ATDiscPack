@@ -198,13 +198,13 @@ def main():
         if tide_shape:
             used.append((f"dish/{key}", "tide", f"cooked_fish_slice/large_cooked_fish, {rule}"))
         dish_count += 1
-    for jid, hue in cooked_art.JOURNAL_COVERS.items():
+    for jid, (hue, emblem) in cooked_art.JOURNAL_COVERS.items():
         if not png_ok(ART / "journals" / "tide_fishing_journal.png"):
             missing.append(f"journal/{jid}")
             continue
         dest = NS / "textures" / "item" / "journal" / f"{jid}.png"
         dest.parent.mkdir(parents=True, exist_ok=True)
-        cooked_art.journal(ART / "journals", hue).save(dest)
+        cooked_art.journal(ART / "journals", hue, emblem).save(dest)
         simple_item(f"journal/{jid}", f"atdisc:item/journal/{jid}")
         used.append((f"journal/{jid}", "tide", "fishing_journal.png, recoloured"))
 

@@ -2,7 +2,7 @@
 
 Used by sync_art.py. The rules are the ones the user picked on the demo page (server/fishing-catalogue/cooked_demo.py,
 2026-12-23): every dish by its name ("By name" column, the page's default sliders), and Tide's fishing journal recoloured:
-teal for the Angler's Journal, crimson for the Alchemist's Journal, with the cover's blue emblem in gold. Keep the two in
+teal with Tide's blue emblem for the Angler's Journal, crimson with a cream emblem for the Alchemist's Journal. Keep the two in
 step: a change here should be tried on the demo page first.
 """
 import colorsys
@@ -171,11 +171,11 @@ def cooked(fish_png, dish_name, tide_dir):
 
 
 # Tide's journal: the cover is blue (hue 190-260), its emblem the lighter blue pixels
-JOURNAL_COVERS = {"angler": 175, "alchemist": 350}  # teal, crimson (the demo page's targets)
-EMBLEM = (43, 1.0)  # gold: hue, saturation factor
+# journal -> (cover hue, emblem (hue, saturation factor) or None for Tide's own blue); teal and crimson are the demo page's
+JOURNAL_COVERS = {"angler": (175, None), "alchemist": (350, (40, 0.35))}  # the alchemist's emblem cream
 
 
-def journal(tide_dir, cover_hue, emblem=EMBLEM):
+def journal(tide_dir, cover_hue, emblem):
     img = Img(tide_dir / "tide_fishing_journal.png")
     for o in img.px:
         if not o[3]:
@@ -184,7 +184,9 @@ def journal(tide_dir, cover_hue, emblem=EMBLEM):
         h *= 360
         if not (190 <= h <= 260 and s > 0.15):
             continue
-        if v >= 0.5:  # the emblem: keep its light and shade, change its colour
+        if v >= 0.5:  # the emblem: keep its light and shade, change its colour (or keep it)
+            if emblem is None:
+                continue
             h, s, v = emblem[0], min(1, 0.62 * emblem[1]), min(1, v * 1.2)
         else:  # the cover, as the demo page recolours it
             h = (h - 225 + cover_hue + 360) % 360
