@@ -38,6 +38,8 @@ and `server/fishing-build/fish-ids.tsv`. Edit those and rerun; don't edit `asset
 | `atdisc:bait/<id>` | The 11 EvenMoreFish baits |
 | `atdisc:crate/<theme>_<tier>` | Haunted crates (barrel look) |
 | `atdisc:drop/<id>` | Sea-creature drops |
+| `atdisc:dish/<fish id>` | The 38 cooked dishes: the fish's sprite cooked by a rule from the dish's name (`fishing/cooked_art.py`) |
+| `atdisc:journal/angler`, `atdisc:journal/alchemist` | The two journal books: Tide's journal in teal and crimson, gold emblem |
 | `atdisc:effect/<id>` | ValhallaMMO effects' icons, for the Alchemist's Journal (made by `build.py`, see below) |
 
 **Effect icons:** `assets/minecraft/font/default.json` holds the icons of our own ValhallaMMO effects (characters from U+E900,
